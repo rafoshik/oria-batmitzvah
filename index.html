@@ -68,7 +68,14 @@
     font-weight: 700; font-size: clamp(1.4rem, 7.5vw, 2rem); color: var(--rose); margin-top: 6px;
   }
   .date span + span { border-inline-start: 1.5px solid var(--sage); padding-inline-start: 12px; }
-  html { -webkit-text-size-adjust: 100%; }
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+  .jump {
+    display: inline-block; margin-top: 16px; padding: 10px 24px; border-radius: 999px;
+    background: linear-gradient(135deg, #c77890, var(--rose-dark)); color: #fff;
+    text-decoration: none; font-weight: 700; font-size: 1.05rem;
+    box-shadow: 0 6px 16px rgba(181, 96, 122, .3);
+  }
+  form { scroll-margin-top: 16px; }
   .hebdate { font-size: 1.4rem; margin: 6px 0 0; color: var(--rose); }
   .venue { margin-top: 18px; font-size: 1.3rem; }
   .venue strong { color: var(--rose-dark); }
@@ -110,6 +117,7 @@
   <hr class="rule" style="margin-top:8px">
   <p class="name" data-i18n="name">אוריה</p>
   <p class="sub" data-i18n="sub">חוגגת בת מצווה</p>
+  <a class="jump" href="#rsvp" data-i18n="jump">לאישור הגעה ↓</a>
   <hr class="rule">
 
   <img class="photo" src="oriya.jpg" alt="Oriya" width="230" height="230">
@@ -159,6 +167,7 @@
       formTitle: 'אישור הגעה',
       labelName: 'שם האורח',
       labelCount: 'מספר משתתפים',
+      jump: 'לאישור הגעה ↓',
       submit: 'שלח',
       enterName: 'נא להזין שם',
       enterCount: 'נא לבחור מספר משתתפים',
@@ -178,6 +187,7 @@
       formTitle: 'Confirmation de présence',
       labelName: 'Nom de l’invité',
       labelCount: 'Nombre de participants',
+      jump: 'Confirmer ma présence ↓',
       submit: 'Envoyer',
       enterName: 'Veuillez saisir un nom',
       enterCount: 'Veuillez choisir le nombre de participants',
