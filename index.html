@@ -52,8 +52,9 @@
   }
   .script small { display: block; font-size: .55em; margin: 0 0 -.1em 0; }
   .rule { border: 0; border-top: 1.5px solid var(--sage); margin: 28px 0; }
-  .name { font-size: clamp(3rem, 14vw, 4.4rem); font-weight: 900; color: var(--rose); margin: 0; line-height: 1.1; }
+  .name { font-size: clamp(4rem, 21vw, 6.5rem); font-weight: 900; color: var(--rose); margin: 0; line-height: 1.05; }
   .sub { font-size: 1.6rem; margin: 4px 0 0; color: var(--rose); }
+  .name + .sub { font-size: clamp(1.8rem, 8.5vw, 2.6rem); font-weight: 500; }
 
   .photo {
     display: block; margin: 0 auto 22px;
@@ -63,10 +64,11 @@
     box-shadow: 0 10px 28px rgba(181, 96, 122, .3);
   }
   .date {
-    display: flex; justify-content: center; align-items: center; gap: 16px;
-    font-weight: 700; font-size: 2rem; color: var(--rose); margin-top: 6px;
+    display: flex; justify-content: center; align-items: center; gap: 12px;
+    font-weight: 700; font-size: clamp(1.4rem, 7.5vw, 2rem); color: var(--rose); margin-top: 6px;
   }
-  .date span + span { border-inline-start: 1.5px solid var(--sage); padding-inline-start: 16px; }
+  .date span + span { border-inline-start: 1.5px solid var(--sage); padding-inline-start: 12px; }
+  html { -webkit-text-size-adjust: 100%; }
   .hebdate { font-size: 1.4rem; margin: 6px 0 0; color: var(--rose); }
   .venue { margin-top: 18px; font-size: 1.3rem; }
   .venue strong { color: var(--rose-dark); }
@@ -105,9 +107,7 @@
 
 <div class="band top" aria-hidden="true"></div>
 <main>
-  <h1 class="script" style="font-weight:400">Save<small>the</small>Date</h1>
-
-  <hr class="rule">
+  <hr class="rule" style="margin-top:8px">
   <p class="name" data-i18n="name">אוריה</p>
   <p class="sub" data-i18n="sub">חוגגת בת מצווה</p>
   <hr class="rule">
