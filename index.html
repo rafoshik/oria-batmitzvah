@@ -76,6 +76,13 @@
     box-shadow: 0 6px 16px rgba(181, 96, 122, .3);
   }
   form { scroll-margin-top: 16px; }
+  .thanks {
+    margin-top: 30px; padding: 32px 22px; text-align: center;
+    background: rgba(255,255,255,.85); border: 1.5px solid #f3c7d6; border-radius: 22px;
+    box-shadow: 0 8px 24px rgba(181, 96, 122, .12); scroll-margin-top: 16px;
+  }
+  .thanks h2 { margin: 0 0 8px; font-size: 2.2rem; color: var(--rose); }
+  .thanks p { margin: 0; font-size: 1.4rem; color: var(--ink); }
   .hebdate { font-size: 1.4rem; margin: 6px 0 0; color: var(--rose); }
   .venue { margin-top: 18px; font-size: 1.3rem; }
   .venue strong { color: var(--rose-dark); }
@@ -124,7 +131,7 @@
 
   <div class="date" dir="ltr" id="date"><span>2027</span><span>07</span><span>פברואר</span></div>
   <p class="hebdate" data-i18n="hebdate">ל׳ בשבט תשפ״ז</p>
-  <p class="venue" data-i18n-html="venue">📍 <strong>אולם 58</strong>, פתח תקווה · 🕖 [שעה]</p>
+  <p class="venue" data-i18n-html="venue">📍 <strong>אולם 58</strong>, פתח תקווה · 🕖 19:00</p>
   <p class="sub" style="margin-top:14px" data-i18n="tagline">מצפים ומתרגשים לחגוג איתכם 💖</p>
 
   <form id="rsvp" novalidate>
@@ -147,6 +154,11 @@
     <button type="submit" id="submit" data-i18n="submit">שלח</button>
     <div class="msg" id="msg" role="status"></div>
   </form>
+
+  <div class="thanks" id="thanks" role="status" hidden>
+    <h2 data-i18n="thanksTitle">תודה!</h2>
+    <p data-i18n="thanksText">הרשמתך התקבלה 🎉</p>
+  </div>
 </main>
 <div class="band bottom" aria-hidden="true"></div>
 
@@ -162,7 +174,7 @@
       sub: 'חוגגת בת מצווה',
       date: ['2027', '07', 'פברואר'],
       hebdate: 'ל׳ בשבט תשפ״ז',
-      venue: '📍 <strong>אולם 58</strong>, פתח תקווה · 🕖 [שעה]',
+      venue: '📍 <strong>אולם 58</strong>, פתח תקווה · 🕖 19:00',
       tagline: 'מצפים ומתרגשים לחגוג איתכם 💖',
       formTitle: 'אישור הגעה',
       labelName: 'שם האורח',
@@ -173,7 +185,8 @@
       enterCount: 'נא לבחור מספר משתתפים',
       notConnected: 'הטופס עדיין לא חובר לגיליון',
       sending: 'שולחים...',
-      thanks: (n) => 'תודה ' + n + '! הרישום התקבל 🎉',
+      thanksTitle: 'תודה!',
+      thanksText: 'הרשמתך התקבלה 🎉',
       error: 'משהו השתבש, נסו שוב'
     },
     fr: {
@@ -182,7 +195,7 @@
       sub: 'fête sa Bat Mitzvah',
       date: ['07', 'février', '2027'],
       hebdate: '30 Shevat 5787',
-      venue: '📍 <strong>Salle 58</strong>, Petah Tikva · 🕖 [heure]',
+      venue: '📍 <strong>Salle 58</strong>, Petah Tikva · 🕖 19h00',
       tagline: 'Nous sommes impatients et émus de célébrer avec vous 💖',
       formTitle: 'Confirmation de présence',
       labelName: 'Nom de l’invité',
@@ -193,7 +206,8 @@
       enterCount: 'Veuillez choisir le nombre de participants',
       notConnected: 'Le formulaire n’est pas encore connecté',
       sending: 'Envoi en cours...',
-      thanks: (n) => 'Merci ' + n + ' ! Votre réponse a bien été enregistrée 🎉',
+      thanksTitle: 'Merci !',
+      thanksText: 'Votre inscription a bien été enregistrée 🎉',
       error: 'Une erreur est survenue, veuillez réessayer'
     }
   };
@@ -235,7 +249,11 @@
         body: JSON.stringify({ name, count })
       });
       form.reset();
-      show(t.thanks(name), 'ok');
+      form.hidden = true;
+      document.querySelector('.jump').style.display = 'none';
+      const thanks = document.getElementById('thanks');
+      thanks.hidden = false;
+      thanks.scrollIntoView({ behavior: 'smooth', block: 'center' });
     } catch (err) {
       show(t.error, 'err');
     } finally {
