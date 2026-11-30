@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>הזמנה – בת מצווה של אוריה</title>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Frank+Ruhl+Libre:wght@400;500;700;900&family=Cormorant+Garamond:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  /* תצוגות: ?view=front | back | both   שפות: ?lang=he | fr */
+  /* פלטת צבעים: ורוד עתיק לכותרות, גוון כהה לטקסט, ירוק מרווה לקווים */
+  :root { --rose:#ae5672; --rose-dark:#8f3f5c; --sage:#8c9f6e; --ink:#3d2630; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body { width: 100vw; height: 100vh; overflow: hidden; background: #f1dfe5; }
+  #stage { position: absolute; transform-origin: 0 0; overflow: hidden; }
+  #stage.both {
+    background:
+      repeating-linear-gradient(100deg, rgba(255,255,255,.28) 0 2px, transparent 2px 170px),
+      linear-gradient(135deg, #f6e9ed, #ead6dd);
+  }
+  .card {
+    position: absolute; left: 0; top: 0; width: 1131px; height: 1600px; overflow: hidden;
+    transform-origin: 0 0; text-align: center; color: var(--ink);
+    font-family: 'Frank Ruhl Libre', serif; font-weight: 500;
+    background:
+      radial-gradient(ellipse 70% 30% at 20% 22%, #fbd3e1 0%, transparent 70%),
+      radial-gradient(ellipse 60% 25% at 85% 58%, #fde0ea 0%, transparent 70%),
+      radial-gradient(ellipse 70% 30% at 15% 90%, #f9cadb 0%, transparent 70%),
+      linear-gradient(#fff9fb, #fff);
+  }
+  #stage.both .card { box-shadow: 0 30px 80px rgba(80, 30, 50, .35); }
+
+  /* פרחים: חיתוכים מתוך עיצוב ה-Save the Date */
+  .art { position: absolute; background: url(../save-the-date.webp) no-repeat; background-size: 1131px 1600px; pointer-events: none; }
+  .band { left: 0; width: 1131px; }
+  .band.top { top: 0; height: 285px; background-position: 0 0; -webkit-mask-image: linear-gradient(#000 75%, transparent); }
+  .band.bottom { bottom: 0; height: 380px; background-position: 0 100%; -webkit-mask-image: linear-gradient(transparent, #000 25%); }
+  .bloom { -webkit-mask-image: radial-gradient(ellipse at center, #000 38%, transparent 68%); }
+  .corner { width: 440px; }
+  .corner.tl { left: 0; top: 0; height: 250px; background-position: 0 0; -webkit-mask-image: radial-gradient(ellipse 440px 250px at 0 0, #000 55%, transparent 100%); }
+  .corner.tr { right: 0; top: 0; height: 250px; background-position: 100% 0; -webkit-mask-image: radial-gradient(ellipse 440px 250px at 100% 0, #000 55%, transparent 100%); }
+  .corner.bl { left: 0; bottom: 0; height: 210px; background-position: 0 100%; -webkit-mask-image: radial-gradient(ellipse 440px 210px at 0 100%, #000 55%, transparent 100%); }
+  .corner.br { right: 0; bottom: 0; height: 210px; background-position: 100% 100%; -webkit-mask-image: radial-gradient(ellipse 440px 210px at 100% 100%, #000 55%, transparent 100%); }
+
+  /* ---------- חזית ---------- */
+  .frame {
+    position: absolute; left: 165px; top: 430px; width: 800px; height: 740px; z-index: 1;
+    background: rgba(255,255,255,.94); border: 3px solid var(--rose); border-radius: 8px;
+    box-shadow: 0 14px 40px rgba(174,86,114,.22);
+    display: flex; flex-direction: column; justify-content: center; align-items: center;
+  }
+  .frame::before { content: ''; position: absolute; inset: 14px; border: 2px dotted var(--sage); border-radius: 4px; }
+  .frame > * { position: relative; }
+  .script { font-family: 'Great Vibes', cursive; font-weight: 400; font-size: 118px; line-height: 1.1; color: var(--rose); margin: 0; }
+  .rule { width: 520px; border: 0; border-top: 2px solid var(--sage); margin: 24px auto; }
+  .who { direction: ltr; display: flex; align-items: center; justify-content: center; gap: 30px; }
+  .who .txt { text-align: center; }
+  html[lang=he] .who .txt { direction: rtl; }
+  .name-big { font-size: 175px; font-weight: 900; line-height: 1.03; color: var(--rose); margin: 0; }
+  .celebrates { font-size: 66px; font-weight: 700; line-height: 1.12; color: var(--rose-dark); margin: 4px 0 0; }
+  .age {
+    font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 240px; line-height: 1;
+    font-feature-settings: "lnum" 1; font-variant-numeric: lining-nums;
+    color: var(--rose); padding-inline-start: 30px; border-inline-start: 2px solid var(--sage);
+  }
+  html[lang=fr] .script { font-size: 100px; }
+  html[lang=fr] .name-big { font-size: 150px; }
+  html[lang=fr] .celebrates { font-size: 56px; }
+  html[lang=fr] .intro { font-size: 44px; }
+  html[lang=fr] .welcome { font-size: 50px; }
+  .front .z2 { z-index: 2; }
+
+  /* ---------- אחור ---------- */
+  .back .inner { position: absolute; left: 0; right: 0; top: 232px; padding: 0 90px; z-index: 1; }
+  .bsd { position: absolute; top: 0; inset-inline-start: 60px; font-size: 42px; color: var(--ink); opacity: .85; }
+  .intro { font-size: 46px; line-height: 1.36; margin: 0; }
+  .name-small { font-size: 146px; font-weight: 900; line-height: 1.06; color: var(--rose); margin: 2px 0 0; }
+  .dots { border: 0; border-top: 6px dotted var(--rose); opacity: .65; margin: 12px auto; width: 760px; }
+  .date {
+    direction: ltr; font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 138px;
+    font-feature-settings: "lnum" 1; font-variant-numeric: lining-nums;
+    line-height: 1.02; color: var(--rose); margin: 0; letter-spacing: 3px;
+  }
+  .hebdate { font-size: 54px; font-weight: 500; margin: 2px 0 0; }
+  .hall-line { font-size: 54px; margin: 2px 0 0; }
+  .hall-line b { color: var(--rose-dark); font-weight: 700; }
+  .ribbon {
+    display: inline-block; margin: 14px 0 8px; padding: 8px 110px;
+    background: linear-gradient(135deg, #c9778f, var(--rose-dark)); color: #fff; font-size: 52px; font-weight: 700;
+    clip-path: polygon(0 0, 100% 0, calc(100% - 32px) 50%, 100% 100%, 0 100%, 32px 50%);
+  }
+  .time { font-size: 60px; font-weight: 700; margin: 2px 0 0; }
+  .welcome { font-size: 54px; font-weight: 500; margin: 8px 0 0; color: var(--rose-dark); }
+  .parents { font-size: 54px; font-weight: 700; line-height: 1.25; color: var(--rose); margin: 40px 0 0; }
+  .rsvp-note { font-size: 44px; margin: 10px 0 0; }
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- חזית -->
+  <div class="card front" id="front">
+    <div class="art band top"></div>
+    <div class="art band bottom"></div>
+
+    <div class="frame">
+      <p class="script" id="f-script"></p>
+      <hr class="rule">
+      <div class="who">
+        <div class="txt">
+          <p class="name-big" id="f-name"></p>
+          <p class="celebrates" id="f-sub"></p>
+        </div>
+        <div class="age">12</div>
+      </div>
+    </div>
+    <!-- פרחים על פינות המסגרת -->
+    <div class="art bloom z2" style="left:760px; top:315px; width:380px; height:260px; background-position:-751px 0"></div>
+    <div class="art bloom z2" style="left:15px; top:1040px; width:390px; height:270px; background-position:0 -1330px"></div>
+  </div>
+
+  <!-- אחור -->
+  <div class="card back" id="back">
+    <div class="art corner tl"></div>
+    <div class="art corner tr"></div>
+    <div class="art corner bl"></div>
+    <div class="art corner br"></div>
+    <div class="inner">
+      <div class="bsd" id="b-bsd"></div>
+      <p class="intro" id="b-intro"></p>
+      <p class="name-small" id="b-name"></p>
+      <hr class="dots">
+      <p class="date" id="b-date"></p>
+      <hr class="dots">
+      <p class="hebdate" id="b-hebdate"></p>
+      <hr class="dots">
+      <p class="hall-line" id="b-hall"></p>
+      <div class="ribbon" id="b-city"></div>
+      <p class="time" id="b-time"></p>
+      <p class="welcome" id="b-welcome"></p>
+      <p class="rsvp-note" id="b-rsvp"></p>
+      <p class="parents" id="b-parents"></p>
+    </div>
+  </div>
+
+</div>
+<script>
+  // שמות ההורים (אופציונלי): אם ריק, השורה לא מוצגת. לדוגמה: 'ענת ויוסי<br>מזרחי'
+  const PARENTS = { he: 'רבקה ורפאל גולדמן', fr: 'Rebecca &amp; Raphael Goldmann' };
+
+  const T = {
+    he: {
+      script: 'You’re Invited', name: 'אוריה', sub: 'חוגגת<br>בת מצווה',
+      bsd: 'בס״ד',
+      intro: 'בשבח והודיה לה׳ יתברך<br>אנו מתכבדים להזמינכם לחגוג עמנו<br>את חגיגת בת המצווה של בתנו',
+      date: '07.02.2027', hebdate: 'יום ראשון ל׳ בשבט תשפ״ז',
+      hall: 'באולם האירועים <b>״אולם 58״</b>', city: 'פתח תקווה', time: 'בשעה 19:00',
+      welcome: 'נשמח לראותכם בין אורחינו',
+      rsvp: 'נא אשרו השתתפותכם בקישור המצורף'
+    },
+    fr: {
+      script: 'Vous êtes invités', name: 'Oriya', sub: 'fête sa<br>Bat Mitzvah',
+      bsd: '',
+      intro: 'Avec louange et reconnaissance envers D.ieu,<br>nous avons la joie de vous inviter<br>à la Bat Mitzvah de notre fille',
+      date: '07.02.2027', hebdate: 'Dimanche 30 Shevat 5787',
+      hall: 'à la salle <b>« Salle 58 »</b>', city: 'Petah Tikva', time: 'à 19h00',
+      welcome: 'Nous serons heureux de vous accueillir',
+      rsvp: 'Confirmez votre présence via le lien joint'
+    }
+  };
+  const q = new URLSearchParams(location.search);
+  const lang = (q.get('lang') || 'he').startsWith('fr') ? 'fr' : 'he';
+  const view = ['front', 'back', 'both'].includes(q.get('view')) ? q.get('view') : 'both';
+  const t = T[lang];
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang === 'fr' ? 'ltr' : 'rtl';
+
+  const set = (id, html) => { document.getElementById(id).innerHTML = html; };
+  set('f-script', t.script); set('f-name', t.name); set('f-sub', t.sub);
+  set('b-bsd', t.bsd); set('b-intro', t.intro); set('b-name', t.name);
+  set('b-date', t.date); set('b-hebdate', t.hebdate);
+  set('b-hall', t.hall); set('b-city', t.city); set('b-time', t.time);
+  set('b-welcome', t.welcome); set('b-rsvp', t.rsvp);
+  const parents = PARENTS[lang];
+  const pEl = document.getElementById('b-parents');
+  if (parents) pEl.innerHTML = parents; else pEl.style.display = 'none';
+
+  // פריסה: חזית / אחור / שניהם יחד כמו בדוגמה
+  const stage = document.getElementById('stage');
+  const front = document.getElementById('front');
+  const back = document.getElementById('back');
+  const [W, H] = view === 'both' ? [1200, 1500] : [1131, 1600];
+  stage.style.width = W + 'px'; stage.style.height = H + 'px';
+  if (view === 'both') {
+    stage.classList.add('both');
+    // הכרטיסים נחפפים רק בשוליים (פרחים), בלי להסתיר את הטקסט של החזית
+    front.style.transform = 'translate(565px, 60px) scale(.55) rotate(2deg)';
+    back.style.transform = 'translate(20px, 490px) scale(.55) rotate(-2deg)';
+    back.style.zIndex = 2;
+  } else {
+    (view === 'front' ? back : front).style.display = 'none';
+  }
+
+  // התאמה לגודל החלון (בלי גלילה); ב-W×H המלא היחס הוא 1:1
+  function fit() {
+    const s = Math.min(innerWidth / W, innerHeight / H);
+    stage.style.transform = 'scale(' + s + ')';
+    stage.style.left = ((innerWidth - W * s) / 2) + 'px';
+    stage.style.top = ((innerHeight - H * s) / 2) + 'px';
+  }
+  fit();
+  addEventListener('resize', fit);
+</script>
+</body>
+</html>
