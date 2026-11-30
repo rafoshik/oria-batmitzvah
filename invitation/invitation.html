@@ -73,10 +73,10 @@
   .back .inner { position: absolute; left: 0; right: 0; top: 232px; padding: 0 90px; z-index: 1; }
   .bsd { position: absolute; top: 0; inset-inline-start: 60px; font-size: 42px; color: var(--ink); opacity: .85; }
   .intro { font-size: 50px; line-height: 1.36; margin: 0; }
-  .name-small { font-size: 172px; font-weight: var(--wN); line-height: 1.06; color: var(--rose); margin: 2px 0 0; }
+  .name-small { font-size: 158px; font-weight: var(--wN); line-height: 1.06; color: var(--rose); margin: 2px 0 0; }
   .dots { border: 0; border-top: 6px dotted var(--rose); opacity: .65; margin: 12px auto; width: 760px; }
   .date {
-    direction: ltr; font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 138px;
+    direction: ltr; font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 130px;
     font-feature-settings: "lnum" 1; font-variant-numeric: lining-nums;
     line-height: 1.02; color: var(--rose); margin: 0; letter-spacing: 3px;
   }
@@ -84,13 +84,14 @@
   .hall-line { font-size: 54px; margin: 2px 0 0; }
   .hall-line b { color: var(--rose-dark); font-weight: var(--wB); }
   .ribbon {
-    display: inline-block; margin: 14px 0 8px; padding: 8px 110px;
-    background: linear-gradient(135deg, #c9778f, var(--rose-dark)); color: #fff; font-size: 52px; font-weight: var(--wB);
+    display: inline-block; margin: 10px 0 8px; padding: 10px 100px;
+    background: linear-gradient(135deg, #c9778f, var(--rose-dark)); color: #fff; font-size: 64px; font-weight: var(--wB);
     clip-path: polygon(0 0, 100% 0, calc(100% - 32px) 50%, 100% 100%, 0 100%, 32px 50%);
   }
-  .time { font-size: 60px; font-weight: var(--wB); margin: 2px 0 0; }
-  .welcome { font-size: 54px; font-weight: var(--wM); margin: 8px 0 0; color: var(--rose-dark); }
-  .parents { font-size: 54px; font-weight: var(--wB); line-height: 1.25; color: var(--rose); margin: 40px 0 0; }
+  .addr { font-size: 46px; margin: 2px 0 0; }
+  .time { font-size: 60px; font-weight: var(--wB); margin: 14px 0 0; }
+  .welcome { margin-top: 2px; font-size: 54px; font-weight: var(--wM); margin: 8px 0 0; color: var(--rose-dark); }
+  .parents { font-size: 54px; font-weight: var(--wB); line-height: 1.25; color: var(--rose); margin: 26px 0 0; }
   .rsvp-note { font-size: 44px; margin: 10px 0 0; }
 </style>
 </head>
@@ -133,6 +134,7 @@
       <hr class="dots">
       <p class="hall-line" id="b-hall"></p>
       <div class="ribbon" id="b-city"></div>
+      <p class="addr" id="b-addr"></p>
       <p class="time" id="b-time"></p>
       <p class="welcome" id="b-welcome"></p>
       <p class="rsvp-note" id="b-rsvp"></p>
@@ -151,7 +153,7 @@
       bsd: 'בס״ד',
       intro: 'בשבח והודיה לה׳ יתברך<br>אנו מתכבדים להזמינכם לחגוג עמנו<br>את חגיגת בת המצווה של בתנו',
       date: '07.02.2027', hebdate: 'יום ראשון ל׳ בשבט תשפ״ז',
-      hall: 'באולם האירועים <b>״אולם 58״</b>', city: 'פתח תקווה', time: 'בשעה 19:00',
+      hall: 'גן אירועים', city: 'חמישים ושמונה', addr: 'הירקונים 58, צומת ירקונים', time: 'בשעה 19:00',
       welcome: 'נשמח לראותכם בין אורחינו',
       rsvp: 'נא אשרו השתתפותכם בקישור המצורף'
     },
@@ -160,7 +162,7 @@
       bsd: '',
       intro: 'Avec louange et reconnaissance envers D.ieu,<br>nous avons la joie de vous inviter<br>à la Bat Mitzvah de notre fille',
       date: '07.02.2027', hebdate: 'Dimanche 30 Shevat 5787',
-      hall: 'à la salle <b>« Salle 58 »</b>', city: 'Petah Tikva', time: 'à 19h00',
+      hall: 'Jardin de réceptions', city: 'Cinquante-Huit', addr: 'HaYarkonim 58, carrefour HaYarkonim', time: 'à 19h00',
       welcome: 'Nous serons heureux de vous accueillir',
       rsvp: 'Confirmez votre présence via le lien joint'
     }
@@ -188,7 +190,7 @@
   set('f-name', t.name); set('f-sub', t.sub);
   set('b-bsd', t.bsd); set('b-intro', t.intro); set('b-name', t.name);
   set('b-date', t.date); set('b-hebdate', t.hebdate);
-  set('b-hall', t.hall); set('b-city', t.city); set('b-time', t.time);
+  set('b-hall', t.hall); set('b-city', t.city); set('b-addr', t.addr); set('b-time', t.time);
   set('b-welcome', t.welcome); set('b-rsvp', t.rsvp);
   const parents = PARENTS[lang];
   const pEl = document.getElementById('b-parents');
@@ -198,18 +200,18 @@
   const stage = document.getElementById('stage');
   const front = document.getElementById('front');
   const back = document.getElementById('back');
-  const [W, H] = view === 'both' ? [1200, 1500] : [1131, 1600];
+  const [W, H] = view === 'both' ? [1300, 1100] : [1131, 1600];
   stage.style.width = W + 'px'; stage.style.height = H + 'px';
   if (view === 'both') {
     stage.classList.add('both');
     // הכרטיסים נחפפים רק בשוליים (פרחים), בלי להסתיר את הטקסט של החזית
     if (lang === 'fr') {
       // צרפתית (קריאה משמאל לימין): החזית למעלה משמאל, והפנים למטה מימין
-      front.style.transform = 'translate(20px, 60px) scale(.55) rotate(-2deg)';
-      back.style.transform = 'translate(565px, 490px) scale(.55) rotate(2deg)';
+      front.style.transform = 'translate(28px, 45px) scale(.55) rotate(-2deg)';
+      back.style.transform = 'translate(652px, 150px) scale(.55) rotate(2deg)';
     } else {
-      front.style.transform = 'translate(565px, 60px) scale(.55) rotate(2deg)';
-      back.style.transform = 'translate(20px, 490px) scale(.55) rotate(-2deg)';
+      front.style.transform = 'translate(652px, 45px) scale(.55) rotate(2deg)';
+      back.style.transform = 'translate(28px, 150px) scale(.55) rotate(-2deg)';
     }
     back.style.zIndex = 2;
   } else {
