@@ -38,8 +38,8 @@
   .corner { width: 440px; }
   .corner.tl { left: 0; top: 0; height: 250px; background-position: 0 0; -webkit-mask-image: radial-gradient(ellipse 440px 250px at 0 0, #000 55%, transparent 100%); }
   .corner.tr { right: 0; top: 0; height: 250px; background-position: 100% 0; -webkit-mask-image: radial-gradient(ellipse 440px 250px at 100% 0, #000 55%, transparent 100%); }
-  .corner.bl { left: 0; bottom: 0; height: 210px; background-position: 0 100%; -webkit-mask-image: radial-gradient(ellipse 440px 210px at 0 100%, #000 55%, transparent 100%); }
-  .corner.br { right: 0; bottom: 0; height: 210px; background-position: 100% 100%; -webkit-mask-image: radial-gradient(ellipse 440px 210px at 100% 100%, #000 55%, transparent 100%); }
+  .corner.bl { left: 0; bottom: 0; height: 180px; background-position: 0 100%; -webkit-mask-image: radial-gradient(ellipse 440px 180px at 0 100%, #000 55%, transparent 100%); }
+  .corner.br { right: 0; bottom: 0; height: 180px; background-position: 100% 100%; -webkit-mask-image: radial-gradient(ellipse 440px 180px at 100% 100%, #000 55%, transparent 100%); }
 
   /* ---------- חזית ---------- */
   .frame {
@@ -70,13 +70,13 @@
   .front .z2 { z-index: 2; }
 
   /* ---------- אחור ---------- */
-  .back .inner { position: absolute; left: 0; right: 0; top: 232px; padding: 0 90px; z-index: 1; }
+  .back .inner { position: absolute; left: 0; right: 0; top: 226px; padding: 0 90px; z-index: 1; }
   .bsd { position: absolute; top: 0; inset-inline-start: 60px; font-size: 42px; color: var(--ink); opacity: .85; }
   .intro { font-size: 50px; line-height: 1.36; margin: 0; }
-  .name-small { font-size: 158px; font-weight: var(--wN); line-height: 1.06; color: var(--rose); margin: 2px 0 0; }
+  .name-small { font-size: 146px; font-weight: var(--wN); line-height: 1.06; color: var(--rose); margin: 2px 0 0; }
   .dots { border: 0; border-top: 6px dotted var(--rose); opacity: .65; margin: 12px auto; width: 760px; }
   .date {
-    direction: ltr; font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 130px;
+    direction: ltr; font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 124px;
     font-feature-settings: "lnum" 1; font-variant-numeric: lining-nums;
     line-height: 1.02; color: var(--rose); margin: 0; letter-spacing: 3px;
   }
@@ -88,10 +88,10 @@
     background: linear-gradient(135deg, #c9778f, var(--rose-dark)); color: #fff; font-size: 64px; font-weight: var(--wB);
     clip-path: polygon(0 0, 100% 0, calc(100% - 32px) 50%, 100% 100%, 0 100%, 32px 50%);
   }
-  .addr { font-size: 46px; margin: 2px 0 0; }
-  .time { font-size: 60px; font-weight: var(--wB); margin: 14px 0 0; }
+  .addr { font-size: 46px; line-height: 1.25; margin: 2px 0 0; }
+  .time { font-size: 60px; font-weight: var(--wB); margin: 8px 0 0; }
   .welcome { margin-top: 2px; font-size: 54px; font-weight: var(--wM); margin: 8px 0 0; color: var(--rose-dark); }
-  .parents { font-size: 54px; font-weight: var(--wB); line-height: 1.25; color: var(--rose); margin: 26px 0 0; }
+  .parents { font-size: 54px; font-weight: var(--wB); line-height: 1.25; color: var(--rose); margin: 14px 0 0; }
   .rsvp-note { font-size: 44px; margin: 10px 0 0; }
 </style>
 </head>
@@ -153,16 +153,16 @@
       bsd: 'בס״ד',
       intro: 'בשבח והודיה לה׳ יתברך<br>אנו מתכבדים להזמינכם לחגוג עמנו<br>את חגיגת בת המצווה של בתנו',
       date: '07.02.2027', hebdate: 'יום ראשון ל׳ בשבט תשפ״ז',
-      hall: 'גן אירועים', city: 'חמישים ושמונה', addr: 'הירקונים 58, צומת ירקונים', time: 'בשעה 19:00',
+      hall: 'גן אירועים', city: 'חמישים ושמונה', addr: 'הירקונים 58, צומת ירקונים<br>פתח תקווה', time: 'בשעה 19:00',
       welcome: 'נשמח לראותכם בין אורחינו',
       rsvp: 'נא אשרו השתתפותכם בקישור המצורף'
     },
     fr: {
-      script: 'Vous êtes invités', name: 'Oriya', sub: 'fête sa<br>Bat Mitzvah',
+      script: 'Vous êtes invités', name: 'Oria', sub: 'fête sa<br>Bat Mitzvah',
       bsd: '',
       intro: 'Avec louange et reconnaissance envers D.ieu,<br>nous avons la joie de vous inviter<br>à la Bat Mitzvah de notre fille',
       date: '07.02.2027', hebdate: 'Dimanche 30 Shevat 5787',
-      hall: 'Jardin de réceptions', city: 'Cinquante-Huit', addr: 'HaYarkonim 58, carrefour HaYarkonim', time: 'à 19h00',
+      hall: 'Jardin de réceptions', city: 'Cinquante-Huit', addr: 'HaYarkonim 58, carrefour HaYarkonim<br>Petah Tikva', time: 'à 19h00',
       welcome: 'Nous serons heureux de vous accueillir',
       rsvp: 'Confirmez votre présence via le lien joint'
     }
