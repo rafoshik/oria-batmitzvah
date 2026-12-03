@@ -137,6 +137,11 @@
   html.photo .bsd { inset-inline-start: 110px; }
   html.photo .back.phone .bsd { inset-inline-start: 30px; }
   html.photo .card.back.phone::before { left: 36px; right: 36px; top: 290px; bottom: 270px; }
+
+  /* ---------- פרחי דובדבן (ברירת מחדל): התמונה על רקע לבן משולבת ב-multiply ---------- */
+  html.blossom .art { display: none !important; }
+  .bl { position: absolute; mix-blend-mode: multiply; pointer-events: none; z-index: 0; }
+  .bl.z2 { z-index: 2; }
 </style>
 </head>
 <body>
@@ -226,7 +231,10 @@
     r.setProperty('--f', fp.f); r.setProperty('--wM', fp.wM); r.setProperty('--wB', fp.wB); r.setProperty('--wN', fp.wN);
   }
 
-  if (q.get('theme') === 'photo') document.documentElement.classList.add('photo');  // ?theme=photo: הרקע מהספרון
+  // ?theme=photo: הרקע מהספרון · ?theme=daisy: חרציות ורודות · ברירת מחדל: פרחי דובדבן
+  const theme = q.get('theme');
+  if (theme === 'photo') document.documentElement.classList.add('photo');
+  else if (theme !== 'daisy') document.documentElement.classList.add('blossom');
   const lang = (q.get('lang') || 'he').startsWith('fr') ? 'fr' : 'he';
   const VIEWS = ['front', 'back', 'both', 'phone-front', 'phone-back', 'phone-both'];
   const view = VIEWS.includes(q.get('view')) ? q.get('view') : 'both';
@@ -272,6 +280,42 @@
   } else {
     (base === 'front' ? back : front).style.display = 'none';
     if (isPhone) (base === 'front' ? front : back).classList.add('phone');
+  }
+
+  // פרחי דובדבן: מרכז (cx, cy), רוחב, סיבוב במעלות, היפוך אופקי (m), ושכבה (z2 = מעל המסגרת)
+  const BL_RATIO = 670 / 750;
+  const BLOSSOMS = {
+    front: [
+      { cx: 930, cy: 150, w: 760, r: 8 }, { cx: 150, cy: 110, w: 470, r: -28, m: 1 },
+      { cx: 230, cy: 1480, w: 760, r: -8, m: 1 }, { cx: 960, cy: 1500, w: 520, r: 20 },
+      { cx: 990, cy: 480, w: 330, r: 10, z2: 1 }, { cx: 150, cy: 1110, w: 330, r: -15, m: 1, z2: 1 }
+    ],
+    back: [
+      { cx: 1000, cy: 20, w: 520, r: 10 }, { cx: 110, cy: 50, w: 380, r: -25, m: 1 },
+      { cx: 90, cy: 1585, w: 430, r: -10, m: 1 }, { cx: 1040, cy: 1590, w: 400, r: 15 }
+    ],
+    phoneFront: [
+      { cx: 880, cy: 200, w: 800, r: 8 }, { cx: 130, cy: 160, w: 520, r: -28, m: 1 },
+      { cx: 200, cy: 2150, w: 820, r: -8, m: 1 }, { cx: 930, cy: 2190, w: 600, r: 18 },
+      { cx: 980, cy: 640, w: 360, r: 10, z2: 1 }, { cx: 120, cy: 1700, w: 360, r: -15, m: 1, z2: 1 }
+    ],
+    phoneBack: [
+      { cx: 900, cy: 30, w: 620, r: 10 }, { cx: 100, cy: 70, w: 440, r: -25, m: 1 },
+      { cx: 140, cy: 2260, w: 600, r: -10, m: 1 }, { cx: 960, cy: 2270, w: 560, r: 15 }
+    ]
+  };
+  function addBlossoms(card, list) {
+    list.forEach((b) => {
+      const img = document.createElement('img');
+      img.src = 'blossom.jpg'; img.alt = ''; img.className = 'bl' + (b.z2 ? ' z2' : '');
+      const h = b.w * BL_RATIO;
+      img.style.cssText = 'width:' + b.w + 'px; height:' + h + 'px; left:' + (b.cx - b.w / 2) + 'px; top:' + (b.cy - h / 2) + 'px; transform: rotate(' + b.r + 'deg)' + (b.m ? ' scaleX(-1)' : '') + ';';
+      card.appendChild(img);
+    });
+  }
+  if (document.documentElement.classList.contains('blossom')) {
+    addBlossoms(front, front.classList.contains('phone') ? BLOSSOMS.phoneFront : BLOSSOMS.front);
+    addBlossoms(back, back.classList.contains('phone') ? BLOSSOMS.phoneBack : BLOSSOMS.back);
   }
 
   // התאמה לגודל החלון (בלי גלילה); ב-W×H המלא היחס הוא 1:1
