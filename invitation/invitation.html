@@ -30,7 +30,7 @@
   #stage.both .card { box-shadow: 0 30px 80px rgba(80, 30, 50, .35); }
 
   /* פרחים: חיתוכים מתוך עיצוב ה-Save the Date */
-  .art { position: absolute; background: url(../save-the-date.webp) no-repeat; background-size: 1131px 1600px; pointer-events: none; }
+  .art { position: absolute; background: url(flowers-pink.jpg) no-repeat; background-size: 1131px 1600px; pointer-events: none; }
   .band { left: 0; width: 1131px; }
   .band.top { top: 0; height: 285px; background-position: 0 0; -webkit-mask-image: linear-gradient(#000 75%, transparent); }
   .band.bottom { bottom: 0; height: 380px; background-position: 0 100%; -webkit-mask-image: linear-gradient(transparent, #000 25%); }
@@ -123,20 +123,20 @@
   .back.phone .ribbon { align-self: center; }
   .back.phone .bsd { inset-inline-start: 20px; }
 
-  /* ---------- ערכת נושא: פרחים ורודים-לבנים מהספרון (ברירת מחדל; ?theme=lilac לעיצוב הקודם) ---------- */
-  html.pink .art { display: none !important; }
-  html.pink .card.front { background: url(bg-front.jpg) 0 0 / 100% 100% no-repeat; }
-  html.pink .card.back { background: url(bg-back.jpg) 0 0 / 100% 100% no-repeat; }
-  html.pink .card.phone { background: url(bg-phone.jpg) 0 0 / 100% 100% no-repeat; }
-  html.pink .front:not(.phone) .frame { top: 880px; }
-  html.pink .frame { background: #fff9fb; }
-  html.pink .card.back::before {
+  /* ---------- ערכת נושא: פרחים ורודים-לבנים מהספרון (אופציונלי: ?theme=photo) ---------- */
+  html.photo .art { display: none !important; }
+  html.photo .card.front { background: url(bg-front.jpg) 0 0 / 100% 100% no-repeat; }
+  html.photo .card.back { background: url(bg-back.jpg) 0 0 / 100% 100% no-repeat; }
+  html.photo .card.phone { background: url(bg-phone.jpg) 0 0 / 100% 100% no-repeat; }
+  html.photo .front:not(.phone) .frame { top: 880px; }
+  html.photo .frame { background: #fff9fb; }
+  html.photo .card.back::before {
     content: ''; position: absolute; left: 60px; right: 60px; top: 205px; bottom: 140px;
     background: rgba(255, 247, 249, .88); border-radius: 40px; box-shadow: 0 10px 40px rgba(120, 50, 70, .18);
   }
-  html.pink .bsd { inset-inline-start: 110px; }
-  html.pink .back.phone .bsd { inset-inline-start: 30px; }
-  html.pink .card.back.phone::before { left: 36px; right: 36px; top: 290px; bottom: 270px; }
+  html.photo .bsd { inset-inline-start: 110px; }
+  html.photo .back.phone .bsd { inset-inline-start: 30px; }
+  html.photo .card.back.phone::before { left: 36px; right: 36px; top: 290px; bottom: 270px; }
 </style>
 </head>
 <body>
@@ -226,7 +226,7 @@
     r.setProperty('--f', fp.f); r.setProperty('--wM', fp.wM); r.setProperty('--wB', fp.wB); r.setProperty('--wN', fp.wN);
   }
 
-  if (q.get('theme') !== 'lilac') document.documentElement.classList.add('pink');
+  if (q.get('theme') === 'photo') document.documentElement.classList.add('photo');  // ?theme=photo: הרקע מהספרון
   const lang = (q.get('lang') || 'he').startsWith('fr') ? 'fr' : 'he';
   const VIEWS = ['front', 'back', 'both', 'phone-front', 'phone-back', 'phone-both'];
   const view = VIEWS.includes(q.get('view')) ? q.get('view') : 'both';
