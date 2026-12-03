@@ -94,6 +94,49 @@
   .welcome { margin-top: 2px; font-size: 54px; font-weight: var(--wM); margin: 8px 0 0; color: var(--rose-dark); }
   .parents { font-size: 54px; font-weight: var(--wB); line-height: 1.25; color: var(--rose); margin: 14px 0 0; }
   .rsvp-note { font-size: 44px; margin: 10px 0 0; }
+
+  /* ---------- גרסת מסך טלפון (1080×2340): ?view=phone-front | phone-back | phone-both ---------- */
+  .grp { position: absolute; left: 0; top: 0; width: 1131px; height: 1600px; }
+  .card.phone { width: 1080px; height: 2340px; }
+  .phone .band { width: 1080px; background-size: 100% auto; }
+  .phone .band.top { height: 272px; }
+  .phone .band.bottom { height: 363px; }
+  .phone .grp { left: 50%; top: 50%; transform: translate(-50%, -50%) scale(.95); }
+  .front.phone .frame { left: 115px; top: 250px; width: 900px; height: 1100px; }
+  .front.phone .b1 { left: 740px !important; top: 135px !important; }
+  .front.phone .b2 { left: 20px !important; top: 1225px !important; }
+  .front.phone .who { flex-direction: column; gap: 0; }
+  .front.phone .name-big { font-size: 270px; }
+  .front.phone .celebrates { font-size: 96px; }
+  .front.phone .age { font-size: 400px; border-inline-start: 0; padding-inline-start: 0; border-top: 2px solid var(--sage); padding-top: 10px; margin-top: 30px; }
+  html[lang=fr] .front.phone .name-big { font-size: 230px; }
+  html[lang=fr] .front.phone .celebrates { font-size: 80px; }
+  .phone .corner.tl { height: 270px; -webkit-mask-image: radial-gradient(ellipse 440px 270px at 0 0, #000 55%, transparent 100%); }
+  .phone .corner.tr { height: 270px; -webkit-mask-image: radial-gradient(ellipse 440px 270px at 100% 0, #000 55%, transparent 100%); }
+  .phone .corner.bl { height: 320px; -webkit-mask-image: radial-gradient(ellipse 440px 320px at 0 100%, #000 55%, transparent 100%); }
+  .phone .corner.br { height: 320px; -webkit-mask-image: radial-gradient(ellipse 440px 320px at 100% 100%, #000 55%, transparent 100%); }
+  .back.phone .inner {
+    top: 340px; left: 50%; right: auto; width: 885px; margin-left: -442px; padding: 0 40px;
+    transform: scale(1.22); transform-origin: 50% 0; height: 1330px;
+    display: flex; flex-direction: column; justify-content: space-evenly; align-items: stretch;
+  }
+  .back.phone .ribbon { align-self: center; }
+  .back.phone .bsd { inset-inline-start: 20px; }
+
+  /* ---------- ערכת נושא: פרחים ורודים-לבנים מהספרון (ברירת מחדל; ?theme=lilac לעיצוב הקודם) ---------- */
+  html.pink .art { display: none !important; }
+  html.pink .card.front { background: url(bg-front.jpg) 0 0 / 100% 100% no-repeat; }
+  html.pink .card.back { background: url(bg-back.jpg) 0 0 / 100% 100% no-repeat; }
+  html.pink .card.phone { background: url(bg-phone.jpg) 0 0 / 100% 100% no-repeat; }
+  html.pink .front:not(.phone) .frame { top: 880px; }
+  html.pink .frame { background: #fff9fb; }
+  html.pink .card.back::before {
+    content: ''; position: absolute; left: 60px; right: 60px; top: 205px; bottom: 140px;
+    background: rgba(255, 247, 249, .88); border-radius: 40px; box-shadow: 0 10px 40px rgba(120, 50, 70, .18);
+  }
+  html.pink .bsd { inset-inline-start: 110px; }
+  html.pink .back.phone .bsd { inset-inline-start: 30px; }
+  html.pink .card.back.phone::before { left: 36px; right: 36px; top: 290px; bottom: 270px; }
 </style>
 </head>
 <body>
@@ -104,6 +147,7 @@
     <div class="art band top"></div>
     <div class="art band bottom"></div>
 
+    <div class="grp">
     <div class="frame">
       <div class="who">
         <div class="txt">
@@ -114,8 +158,9 @@
       </div>
     </div>
     <!-- פרחים על פינות המסגרת -->
-    <div class="art bloom z2" style="left:760px; top:385px; width:380px; height:260px; background-position:-751px 0"></div>
-    <div class="art bloom z2" style="left:15px; top:975px; width:390px; height:270px; background-position:0 -1330px"></div>
+    <div class="art bloom z2 b1" style="left:760px; top:385px; width:380px; height:260px; background-position:-751px 0"></div>
+    <div class="art bloom z2 b2" style="left:15px; top:975px; width:390px; height:270px; background-position:0 -1330px"></div>
+    </div>
   </div>
 
   <!-- אחור -->
@@ -181,8 +226,12 @@
     r.setProperty('--f', fp.f); r.setProperty('--wM', fp.wM); r.setProperty('--wB', fp.wB); r.setProperty('--wN', fp.wN);
   }
 
+  if (q.get('theme') !== 'lilac') document.documentElement.classList.add('pink');
   const lang = (q.get('lang') || 'he').startsWith('fr') ? 'fr' : 'he';
-  const view = ['front', 'back', 'both'].includes(q.get('view')) ? q.get('view') : 'both';
+  const VIEWS = ['front', 'back', 'both', 'phone-front', 'phone-back', 'phone-both'];
+  const view = VIEWS.includes(q.get('view')) ? q.get('view') : 'both';
+  const isPhone = view.startsWith('phone');
+  const base = view.replace('phone-', '');
   const t = T[lang];
   document.documentElement.lang = lang;
   document.documentElement.dir = lang === 'fr' ? 'ltr' : 'rtl';
@@ -201,9 +250,14 @@
   const stage = document.getElementById('stage');
   const front = document.getElementById('front');
   const back = document.getElementById('back');
-  const [W, H] = view === 'both' ? [1300, 1100] : [1131, 1600];
+  const [W, H] = isPhone ? [1080, 2340] : (base === 'both' ? [1300, 1100] : [1131, 1600]);
   stage.style.width = W + 'px'; stage.style.height = H + 'px';
-  if (view === 'both') {
+  if (base === 'both' && isPhone) {
+    // שני הכרטיסים אחד מעל השני, במסך טלפון אחד
+    stage.classList.add('both');
+    front.style.transform = 'translate(167px, 70px) scale(.66)';
+    back.style.transform = 'translate(167px, 1190px) scale(.66)';
+  } else if (base === 'both') {
     stage.classList.add('both');
     // הכרטיסים נחפפים רק בשוליים (פרחים), בלי להסתיר את הטקסט של החזית
     if (lang === 'fr') {
@@ -216,7 +270,8 @@
     }
     back.style.zIndex = 2;
   } else {
-    (view === 'front' ? back : front).style.display = 'none';
+    (base === 'front' ? back : front).style.display = 'none';
+    if (isPhone) (base === 'front' ? front : back).classList.add('phone');
   }
 
   // התאמה לגודל החלון (בלי גלילה); ב-W×H המלא היחס הוא 1:1
