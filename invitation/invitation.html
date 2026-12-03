@@ -284,7 +284,7 @@
 
   // פרחי דובדבן: מרכז (cx, cy), רוחב, סיבוב במעלות, היפוך אופקי (m), ושכבה (z2 = מעל המסגרת)
   const BL_RATIO = 670 / 750;
-  const BLOSSOMS = {
+  const BL_FOUR = {  // ?layout=four: ארבעה זרים בפינות
     front: [
       { cx: 930, cy: 150, w: 760, r: 8 }, { cx: 150, cy: 110, w: 470, r: -28, m: 1 },
       { cx: 230, cy: 1480, w: 760, r: -8, m: 1 }, { cx: 960, cy: 1500, w: 520, r: 20 },
@@ -304,6 +304,20 @@
       { cx: 140, cy: 2260, w: 600, r: -10, m: 1 }, { cx: 960, cy: 2270, w: 560, r: 15 }
     ]
   };
+  // ברירת מחדל: זר בפינה שמאלית למעלה וזר בפינה ימנית למטה
+  const BL_DIAG = {
+    front: [
+      { cx: 260, cy: 230, w: 900, r: -10 }, { cx: 80, cy: 540, w: 300, r: -30 },
+      { cx: 880, cy: 1390, w: 900, r: 170 }, { cx: 1050, cy: 1090, w: 300, r: 150 }
+    ],
+    back: [ { cx: 90, cy: 30, w: 420, r: -10 }, { cx: 1075, cy: 1575, w: 400, r: 170 } ],
+    phoneFront: [
+      { cx: 250, cy: 280, w: 1000, r: -10 }, { cx: 70, cy: 640, w: 320, r: -30 },
+      { cx: 840, cy: 2060, w: 1000, r: 170 }, { cx: 1020, cy: 1720, w: 320, r: 150 }
+    ],
+    phoneBack: [ { cx: 120, cy: 100, w: 560, r: -10 }, { cx: 960, cy: 2240, w: 580, r: 170 } ]
+  };
+  const BLOSSOMS = q.get('layout') === 'four' ? BL_FOUR : BL_DIAG;
   function addBlossoms(card, list) {
     list.forEach((b) => {
       const img = document.createElement('img');
