@@ -142,6 +142,21 @@
   html.blossom .art { display: none !important; }
   .bl { position: absolute; mix-blend-mode: multiply; pointer-events: none; z-index: 0; }
   .bl.z2 { z-index: 2; }
+
+  /* ---------- הדף הפנימי (ערכת פרחי דובדבן): חרציות לבנות, עלים ירוקים, פרחי דובדבן ורודים ומסגרת דקה ---------- */
+  .back .band, .frm { display: none; }
+  html.blossom .back .art.band { display: block !important; background-image: url(flowers-white.jpg); mix-blend-mode: multiply; }
+  html.blossom .back .art.band.top { height: 225px; }
+  html.blossom .back .art.band.bottom { height: 170px; }
+  html.blossom .back.phone .art.band.top { height: 272px; }
+  html.blossom .back.phone .art.band.bottom { height: 363px; }
+  html.blossom .frm {
+    display: block; position: absolute; inset: 34px; z-index: 0; pointer-events: none;
+    border: 2px solid rgba(174, 86, 114, .40); border-radius: 30px;
+    box-shadow: inset 0 0 0 9px transparent, inset 0 0 0 10px rgba(140, 159, 110, .50);
+  }
+  html.blossom .back.phone .frm { inset: 28px; }
+  html.blossom .back.phone .bsd { inset-inline-start: 62px; }
 </style>
 </head>
 <body>
@@ -170,6 +185,9 @@
 
   <!-- אחור -->
   <div class="card back" id="back">
+    <div class="art band top"></div>
+    <div class="art band bottom"></div>
+    <div class="frm"></div>
     <div class="art corner tl"></div>
     <div class="art corner tr"></div>
     <div class="art corner bl"></div>
@@ -310,19 +328,31 @@
       { cx: 260, cy: 230, w: 900, r: -10 }, { cx: 80, cy: 540, w: 300, r: -30 },
       { cx: 880, cy: 1390, w: 900, r: 170 }, { cx: 1050, cy: 1090, w: 300, r: 150 }
     ],
-    back: [ { cx: 90, cy: 30, w: 420, r: -10 }, { cx: 1075, cy: 1575, w: 400, r: 170 } ],
+    back: [
+      { cx: 90, cy: 30, w: 420, r: -10 }, { cx: 1075, cy: 1575, w: 400, r: 170 },
+      { img: 'blossom-one.jpg', ratio: 370 / 335, cx: 40, cy: 760, w: 110, r: -20 },
+      { img: 'blossom-one.jpg', ratio: 370 / 335, cx: 1092, cy: 900, w: 120, r: 25, m: 1 },
+      { img: 'blossom-one.jpg', ratio: 370 / 335, cx: 62, cy: 1180, w: 90, r: 40 },
+      { img: 'blossom-one.jpg', ratio: 370 / 335, cx: 1070, cy: 560, w: 90, r: -30, m: 1 }
+    ],
     phoneFront: [
       { cx: 250, cy: 280, w: 1000, r: -10 }, { cx: 70, cy: 640, w: 320, r: -30 },
       { cx: 840, cy: 2060, w: 1000, r: 170 }, { cx: 1020, cy: 1720, w: 320, r: 150 }
     ],
-    phoneBack: [ { cx: 120, cy: 100, w: 560, r: -10 }, { cx: 960, cy: 2240, w: 580, r: 170 } ]
+    phoneBack: [
+      { cx: 120, cy: 100, w: 560, r: -10 }, { cx: 960, cy: 2240, w: 580, r: 170 },
+      { img: 'blossom-one.jpg', ratio: 370 / 335, cx: 30, cy: 900, w: 150, r: -20 },
+      { img: 'blossom-one.jpg', ratio: 370 / 335, cx: 1055, cy: 1120, w: 160, r: 25, m: 1 },
+      { img: 'blossom-one.jpg', ratio: 370 / 335, cx: 42, cy: 1500, w: 120, r: 40 },
+      { img: 'blossom-one.jpg', ratio: 370 / 335, cx: 1040, cy: 700, w: 120, r: -30, m: 1 }
+    ]
   };
   const BLOSSOMS = q.get('layout') === 'four' ? BL_FOUR : BL_DIAG;
   function addBlossoms(card, list) {
     list.forEach((b) => {
       const img = document.createElement('img');
-      img.src = 'blossom.jpg'; img.alt = ''; img.className = 'bl' + (b.z2 ? ' z2' : '');
-      const h = b.w * BL_RATIO;
+      img.src = b.img || 'blossom.jpg'; img.alt = ''; img.className = 'bl' + (b.z2 ? ' z2' : '');
+      const h = b.w * (b.ratio || BL_RATIO);
       img.style.cssText = 'width:' + b.w + 'px; height:' + h + 'px; left:' + (b.cx - b.w / 2) + 'px; top:' + (b.cy - h / 2) + 'px; transform: rotate(' + b.r + 'deg)' + (b.m ? ' scaleX(-1)' : '') + ';';
       card.appendChild(img);
     });
