@@ -28,11 +28,11 @@
 
   /* פרחי ורדים: חיתוכים מרקע ההזמנה, באותו גוון שמנת כמו הדף */
   .deco {
-    width: 100%; max-width: 760px; margin: 0 auto; aspect-ratio: 1131 / 420;
+    width: 100%; max-width: 760px; margin: 0 auto; aspect-ratio: var(--ar);
     background-repeat: no-repeat; background-size: 100% 100%; pointer-events: none;
   }
-  .deco.top { background-image: url(invitation/deco-top.png); margin-bottom: -40px; }
-  .deco.bottom { background-image: url(invitation/deco-bottom.png); margin-top: -20px; }
+  .deco.top { background-image: url(invitation/deco-top.png); --ar: 1240 / 340; -webkit-mask-image: linear-gradient(#000 78%, transparent); mask-image: linear-gradient(#000 78%, transparent); margin-bottom: -10px; }
+  .deco.bottom { background-image: url(invitation/deco-bottom.png); --ar: 1240 / 578; -webkit-mask-image: linear-gradient(transparent, #000 14%); mask-image: linear-gradient(transparent, #000 14%); margin-top: -40px; }
 
   main { position: relative; z-index: 1; max-width: 480px; margin: 0 auto; padding: 0 20px 10px; text-align: center; }
 
