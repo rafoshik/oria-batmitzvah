@@ -119,7 +119,7 @@
 
     <div class="choice">
       <label class="opt"><input type="radio" name="status" value="yes" checked> <span data-i18n="optYes">נשמח להשתתף בשמחתכם</span></label>
-      <label class="opt"><input type="radio" name="status" value="no"> <span data-i18n="optNo">לא נוכל להגיע</span></label>
+      <label class="opt"><input type="radio" name="status" value="no"> <span data-i18n="optNo">לצערנו לא נוכל להשתתף</span></label>
     </div>
 
     <label for="name" data-i18n="labelName">שם האורח</label>
@@ -154,7 +154,7 @@
 
 <script>
   // כתובת ה-Web App של Google Apps Script (כותב לגיליון הפרטי)
-  const ENDPOINT = 'https://script.google.com/macros/s/AKfycbwSBrohTbfNMSB-R0kMjfN75NGkVHgrl8_-6ju9_xQcrmNgAIDCmeLYRpkKXnYDaX2dCg/exec';
+  const ENDPOINT = 'https://script.google.com/macros/s/AKfycbwUWwP1OEJ2l7G2gOnsm3-x9pcJhD0taIzL9DltFFtdVlsl6U6oM8aLhxK7M1ifvup0aA/exec';
 
   // שפה לפי פרמטר בקישור: ?lang=fr (צרפתית) או ?lang=he (עברית, ברירת מחדל)
   const I18N = {
@@ -171,7 +171,7 @@
       labelName: 'שם האורח/ים',
       labelCount: 'מספר משתתפים',
       optYes: 'נשמח להשתתף בשמחתכם',
-      optNo: 'לא נוכל להגיע',
+      optNo: 'לצערנו לא נוכל להשתתף',
       labelNotes: 'הערות (לא חובה)',
       thanksNo: 'תודה שעדכנתם, נתגעגע! 💜',
       jump: 'לאישור הגעה ↓',
@@ -197,7 +197,7 @@
       labelName: 'Nom de l’invité',
       labelCount: 'Nombre de participants',
       optYes: 'Nous serons heureux de partager votre joie',
-      optNo: 'Nous ne pourrons pas venir',
+      optNo: 'Malheureusement, nous ne pourrons pas participer',
       labelNotes: 'Remarques (facultatif)',
       thanksNo: 'Merci de nous avoir prévenus, vous nous manquerez ! 💜',
       jump: 'Confirmer ma présence ↓',
