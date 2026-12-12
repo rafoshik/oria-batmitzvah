@@ -94,6 +94,11 @@
     background: rgba(255, 255, 255, .72); border: 1.5px solid var(--line); border-radius: 22px;
     box-shadow: 0 8px 24px rgba(160, 90, 154, .12);
   }
+  .choice { display: grid; gap: 8px; margin: 16px 0 6px; }
+  .opt { display: flex; align-items: center; gap: 10px; margin: 0; padding: 12px 14px; border: 1.5px solid var(--line); border-radius: 12px; background: #fffdf9; font-weight: 600; cursor: pointer; }
+  .opt input { width: 20px; height: 20px; margin: 0; accent-color: var(--mauve); flex: none; }
+  textarea { width: 100%; padding: 12px 14px; font: inherit; font-size: 1rem; border: 1.5px solid var(--line); border-radius: 12px; background: #fffdf9; resize: vertical; }
+  textarea:focus { outline: none; border-color: var(--mauve); background: #fff; }
   .thanks h2 { margin: 0 0 8px; font-size: 2.2rem; color: var(--mauve); }
   .thanks p { margin: 0; font-size: 1.4rem; color: var(--mauve-dark); font-weight: 600; }
 </style>
@@ -115,11 +120,21 @@
     <label for="name" data-i18n="labelName">שם האורח</label>
     <input id="name" name="name" type="text" maxlength="80" autocomplete="name" required>
 
-    <label for="count" data-i18n="labelCount">מספר משתתפים</label>
-    <select id="count" name="count" required>
-      <option>1</option><option>2</option><option>3</option><option>4</option><option>5</option>
-      <option>6</option><option>7</option><option>8</option><option>9</option><option>10</option>
-    </select>
+    <div class="choice">
+      <label class="opt"><input type="radio" name="status" value="yes" checked> <span data-i18n="optYes">נשמח להשתתף בשמחתכם</span></label>
+      <label class="opt"><input type="radio" name="status" value="no"> <span data-i18n="optNo">לא נוכל להגיע</span></label>
+    </div>
+
+    <div id="countWrap">
+      <label for="count" data-i18n="labelCount">מספר משתתפים</label>
+      <select id="count" name="count">
+        <option>1</option><option>2</option><option>3</option><option>4</option><option>5</option>
+        <option>6</option><option>7</option><option>8</option><option>9</option><option>10</option>
+      </select>
+    </div>
+
+    <label for="notes" data-i18n="labelNotes">הערות (לא חובה)</label>
+    <textarea id="notes" name="notes" rows="2" maxlength="300"></textarea>
 
     <!-- honeypot נגד בוטים -->
     <div class="hp" aria-hidden="true">
@@ -155,6 +170,10 @@
       formTitle: 'אישור הגעה',
       labelName: 'שם האורח',
       labelCount: 'מספר משתתפים',
+      optYes: 'נשמח להשתתף בשמחתכם',
+      optNo: 'לא נוכל להגיע',
+      labelNotes: 'הערות (לא חובה)',
+      thanksNo: 'תודה שעדכנתם, נתגעגע! 💜',
       jump: 'לאישור הגעה ↓',
       submit: 'שלח',
       enterName: 'נא להזין שם',
@@ -177,6 +196,10 @@
       formTitle: 'Confirmation de présence',
       labelName: 'Nom de l’invité',
       labelCount: 'Nombre de participants',
+      optYes: 'Nous serons heureux de partager votre joie',
+      optNo: 'Nous ne pourrons pas venir',
+      labelNotes: 'Remarques (facultatif)',
+      thanksNo: 'Merci de nous avoir prévenus, vous nous manquerez ! 💜',
       jump: 'Confirmer ma présence ↓',
       submit: 'Envoyer',
       enterName: 'Veuillez saisir un nom',
@@ -202,15 +225,20 @@
   const msg = document.getElementById('msg');
   const btn = document.getElementById('submit');
 
+  const countWrap = document.getElementById('countWrap');
+  form.addEventListener('change', () => { countWrap.hidden = form.status.value === 'no'; });
+
   function show(text, cls) { msg.textContent = text; msg.className = 'msg ' + (cls || ''); }
 
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
     const name = form.name.value.trim();
-    const count = parseInt(form.count.value, 10);
+    const status = form.status.value;
+    const count = status === 'yes' ? parseInt(form.count.value, 10) : 0;
+    const notes = form.notes.value.trim().slice(0, 300);
 
     if (name.length < 2) return show(t.enterName, 'err');
-    if (!(count >= 1 && count <= 10)) return show(t.enterCount, 'err');
+    if (status === 'yes' && !(count >= 1 && count <= 10)) return show(t.enterCount, 'err');
     if (form.website.value) return; // בוט
     if (ENDPOINT.startsWith('PASTE_')) return show(t.notConnected, 'err');
 
@@ -222,11 +250,13 @@
         method: 'POST',
         mode: 'no-cors',
         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify({ name, count })
+        body: JSON.stringify({ name, status, count, notes })
       });
+      const declined = status === 'no';
       form.reset();
       form.hidden = true;
       const thanks = document.getElementById('thanks');
+      if (declined) thanks.querySelector('p').textContent = t.thanksNo;
       thanks.hidden = false;
       thanks.scrollIntoView({ behavior: 'smooth', block: 'center' });
     } catch (err) {
