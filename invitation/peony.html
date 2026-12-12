@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>הזמנה – בת מצווה של אוריה (עיצוב ורדים)</title>
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@500;600;700&family=Gveret+Levin&family=Cormorant+Garamond:wght@500&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+<style>
+  /* תצוגות: ?view=front|back|both|phone-front|phone-back|phone-both   שפות: ?lang=he|fr */
+  :root { --mauve: #a05a9a; --mauve-soft: #9b6a99; --olive: #a8a653; --beige: #e3debb; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body { width: 100vw; height: 100vh; overflow: hidden; background: #f1e6dc; }
+  #stage { position: absolute; transform-origin: 0 0; overflow: hidden; }
+  #stage.both {
+    background: repeating-linear-gradient(100deg, rgba(255,255,255,.25) 0 2px, transparent 2px 170px), linear-gradient(135deg, #f3e8de, #e8d9cc);
+  }
+  .card {
+    position: absolute; left: 0; top: 0; width: 1131px; height: 1600px; overflow: hidden; transform-origin: 0 0;
+    background: #fff9f2 url(bg-peony.jpg) 0 0 / 100% 100% no-repeat;
+    font-family: 'Assistant', sans-serif; color: var(--mauve); text-align: center;
+  }
+  .card.phone { width: 1080px; height: 2340px; background-image: url(bg-peony-phone.jpg); }
+  #stage.both .card { box-shadow: 0 30px 80px rgba(80, 40, 50, .35); }
+  .t { position: absolute; left: 50%; white-space: nowrap; transform: translate(-50%, -50%); }
+  .sc { font-family: 'Gveret Levin', cursive; font-weight: 400; }
+  html[lang=fr] .sc { font-family: 'Dancing Script', cursive; font-weight: 700; }
+  .wm { font-family: 'Cormorant Garamond', serif; font-weight: 500; color: var(--beige); font-feature-settings: "lnum" 1; line-height: 1; }
+  .quote text { font-family: 'Assistant', sans-serif; fill: var(--mauve); font-weight: 600; }
+  .quote .src { fill: var(--olive); font-weight: 500; }
+  b { font-weight: 700; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="card front" id="front"></div>
+  <div class="card back" id="back"></div>
+</div>
+<script>
+  // כל המיקומים ביחידות של ההזמנה המקורית (908×1280); ההגדלה נקבעת לפי הכרטיס (רגיל או מסך טלפון)
+  const T = {
+    he: {
+      back: {
+        quote: ['קומי <tspan font-weight="700">אורי</tspan> כי בא <tspan font-weight="700">אורך</tspan> וכבוד עלייך ה׳ זרח'], source: '(ישעיהו ס׳, א׳)', srcY: 190,
+        items: [
+          { cy: 326, size: 37, lh: 1.35, html: 'בשבח והודיה להשם יתברך<br>אנו שמחים ונרגשים להזמינכם לשמחת<br>בת המצווה של בתנו היקרה', cls: '', w: 600 },
+          { cy: 572, size: 400, html: '12', cls: 'wm', cx: 423 },
+          { cy: 573, size: 135, html: 'אוריה', cls: 'sc', cx: 440, rot: -4 },
+          { cy: 775, size: 31, html: 'יום ראשון | ל׳ בשבט תשפ״ז | 07.02.27', w: 600 },
+          { cy: 820, size: 30, html: 'קבלת פנים בשעה <b>19:00</b>', w: 600 },
+          { cy: 906, size: 34, html: 'אולם 58, הירקונים 58 פתח תקווה', w: 600 },
+          { cy: 1050, size: 54, lh: 1.37, html: 'מחכים לראותכם<br>משפחת גולדמן', cls: 'sc', rot: -3 },
+          { cy: 1166, size: 25, html: 'אנא אשרו השתתפותכם עד ליום 19.01.27', w: 500, op: .9 }
+        ]
+      },
+      front: [
+        { cy: 520, size: 560, html: '12', cls: 'wm', cx: 430 },
+        { cy: 560, size: 190, html: 'אוריה', cls: 'sc', cx: 450, rot: -4 },
+        { cy: 790, size: 50, html: 'חוגגת בת מצווה', w: 600 }
+      ]
+    },
+    fr: {
+      back: {
+        quote: ['Lève-toi, brille, car ta <tspan font-weight="700">lumière</tspan> arrive,', 'et la gloire de D.ieu se lève sur toi'], source: '(Isaïe 60, 1)', srcY: 232,
+        items: [
+          { cy: 352, size: 31, lh: 1.4, html: 'Avec louange et reconnaissance envers D.ieu,<br>nous avons la joie et l’émotion de vous inviter<br>à la Bat Mitzvah de notre chère fille', w: 600 },
+          { cy: 572, size: 400, html: '12', cls: 'wm', cx: 423 },
+          { cy: 573, size: 150, html: 'Oria', cls: 'sc', cx: 440, rot: -4 },
+          { cy: 775, size: 28, html: 'Dimanche 30 Shevat 5787 | 07.02.27', w: 600 },
+          { cy: 820, size: 28, html: 'Accueil des invités à <b>19h00</b>', w: 600 },
+          { cy: 906, size: 29, html: 'Salle 58, HaYarkonim 58, Petah Tikva', w: 600 },
+          { cy: 1040, size: 50, lh: 1.22, html: 'Nous serons heureux<br>de vous voir<br>Famille Goldmann', cls: 'sc', rot: -3 },
+          { cy: 1176, size: 22, html: 'Merci de confirmer votre présence avant le 19.01.27', w: 500, op: .9 }
+        ]
+      },
+      front: [
+        { cy: 520, size: 560, html: '12', cls: 'wm', cx: 430 },
+        { cy: 560, size: 200, html: 'Oria', cls: 'sc', cx: 450, rot: -4 },
+        { cy: 790, size: 44, html: 'fête sa Bat Mitzvah', w: 600 }
+      ]
+    }
+  };
+
+  const q = new URLSearchParams(location.search);
+  const lang = (q.get('lang') || 'he').startsWith('fr') ? 'fr' : 'he';
+  const VIEWS = ['front', 'back', 'both', 'phone-front', 'phone-back', 'phone-both'];
+  const view = VIEWS.includes(q.get('view')) ? q.get('view') : 'both';
+  const isPhone = view.startsWith('phone');
+  const base = view.replace('phone-', '');
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang === 'fr' ? 'ltr' : 'rtl';
+
+  const stage = document.getElementById('stage');
+  const front = document.getElementById('front');
+  const back = document.getElementById('back');
+
+  // גורמי הגדלה: כרטיס רגיל 1131×1600, מסך טלפון 1080×2340 (רווחים אנכיים גדולים יותר)
+  function build(card, items, phone, withQuote, cfg) {
+    const kx = phone ? 1080 / 908 : 1131 / 908;
+    const ky = phone ? 2340 / 1280 : 1600 / 1280;
+    const W = phone ? 1080 : 1131;
+    items.forEach((it) => {
+      const d = document.createElement('div');
+      d.className = 't ' + (it.cls || '');
+      d.style.top = (it.cy * ky) + 'px';
+      if (it.cx) d.style.left = (it.cx * kx) + 'px';
+      d.style.fontSize = (it.size * kx) + 'px';
+      if (it.lh) d.style.lineHeight = it.lh;
+      if (it.w) d.style.fontWeight = it.w;
+      if (it.op) d.style.opacity = it.op;
+      if (it.rot) d.style.transform = 'translate(-50%, -50%) rotate(' + it.rot + 'deg)';
+      d.innerHTML = it.html;
+      card.appendChild(d);
+    });
+    if (withQuote) {
+      const ns = 'http://www.w3.org/2000/svg';
+      const vbY = 40, vbH = 215;
+      const svg = document.createElementNS(ns, 'svg');
+      svg.setAttribute('class', 'quote'); svg.setAttribute('viewBox', '0 ' + vbY + ' 908 ' + vbH);
+      svg.style.cssText = 'position:absolute; left:' + ((W - 908 * kx) / 2) + 'px; top:' + (ky * (vbY + vbH / 2) - vbH * kx / 2) + 'px; width:' + (908 * kx) + 'px; height:' + (vbH * kx) + 'px; overflow:visible;';
+      let inner = '<defs>';
+      cfg.quote.forEach((_, i) => { inner += '<path id="arc' + i + '" d="M120,' + (195 + i * 38) + ' Q454,' + (10 + i * 38) + ' 790,' + (195 + i * 38) + '"/>'; });
+      inner += '</defs>';
+      cfg.quote.forEach((line, i) => { inner += '<text font-size="' + (cfg.quote.length > 1 ? 27 : 30) + '" text-anchor="middle"><textPath href="#arc' + i + '" startOffset="50%">' + line + '</textPath></text>'; });
+      inner += '<text class="src" x="454" y="' + cfg.srcY + '" font-size="25" text-anchor="middle">' + cfg.source + '</text>';
+      svg.innerHTML = inner;
+      card.appendChild(svg);
+    }
+  }
+  const cardPhone = isPhone && base !== 'both';   // phone-both משתמש בכרטיסים רגילים בקנה מידה קטן
+  build(back, T[lang].back.items, cardPhone, true, T[lang].back);
+  build(front, T[lang].front, cardPhone, false, null);
+
+  const [W, H] = isPhone ? [1080, 2340] : (base === 'both' ? [1300, 1100] : [1131, 1600]);
+  stage.style.width = W + 'px'; stage.style.height = H + 'px';
+  if (base === 'both' && isPhone) {
+    // המסך הרגיל בקנה מידה קטן, שני כרטיסים אחד מעל השני
+    stage.classList.add('both');
+    front.style.transform = 'translate(167px, 70px) scale(.66)';
+    back.style.transform = 'translate(167px, 1190px) scale(.66)';
+  } else if (base === 'both') {
+    stage.classList.add('both');
+    if (lang === 'fr') {
+      front.style.transform = 'translate(28px, 45px) scale(.55) rotate(-2deg)';
+      back.style.transform = 'translate(652px, 150px) scale(.55) rotate(2deg)';
+    } else {
+      front.style.transform = 'translate(652px, 45px) scale(.55) rotate(2deg)';
+      back.style.transform = 'translate(28px, 150px) scale(.55) rotate(-2deg)';
+    }
+    back.style.zIndex = 2;
+  } else {
+    (base === 'front' ? back : front).style.display = 'none';
+    if (isPhone) (base === 'front' ? front : back).classList.add('phone');
+  }
+
+  function fit() {
+    const s = Math.min(innerWidth / W, innerHeight / H);
+    stage.style.transform = 'scale(' + s + ')';
+    stage.style.left = ((innerWidth - W * s) / 2) + 'px';
+    stage.style.top = ((innerHeight - H * s) / 2) + 'px';
+  }
+  fit();
+  addEventListener('resize', fit);
+</script>
+</body>
+</html>
