@@ -72,7 +72,7 @@
     padding: 22px; text-align: start; box-shadow: 0 8px 24px rgba(160, 90, 154, .12);
   }
   form h2 { margin: 0 0 4px; text-align: center; font-size: 1.5rem; color: var(--mauve); }
-  label { display: block; font-weight: 600; margin: 16px 0 6px; }
+  label { display: block; font-weight: 600; margin: 6px 0 14px; }
   input, select {
     width: 100%; font: 400 1rem 'Assistant', sans-serif; padding: 12px 14px; color: #5a3156;
     border: 1.5px solid var(--line); border-radius: 12px; background: #fffdf9;
@@ -94,7 +94,7 @@
     background: rgba(255, 255, 255, .72); border: 1.5px solid var(--line); border-radius: 22px;
     box-shadow: 0 8px 24px rgba(160, 90, 154, .12);
   }
-  .choice { display: grid; gap: 8px; margin: 16px 0 6px; }
+  .choice { display: grid; gap: 8px; margin: 6px 0 14px; }
   .opt { display: flex; align-items: center; gap: 10px; margin: 0; padding: 12px 14px; border: 1.5px solid var(--line); border-radius: 12px; background: #fffdf9; font-weight: 600; cursor: pointer; }
   .opt input { width: 20px; height: 20px; margin: 0; accent-color: var(--mauve); flex: none; }
   textarea { width: 100%; padding: 12px 14px; font: inherit; font-size: 1rem; border: 1.5px solid var(--line); border-radius: 12px; background: #fffdf9; resize: vertical; }
@@ -117,13 +117,13 @@
   <form id="rsvp" novalidate>
     <h2 data-i18n="formTitle">אישור הגעה</h2>
 
-    <label for="name" data-i18n="labelName">שם האורח</label>
-    <input id="name" name="name" type="text" maxlength="80" autocomplete="name" required>
-
     <div class="choice">
       <label class="opt"><input type="radio" name="status" value="yes" checked> <span data-i18n="optYes">נשמח להשתתף בשמחתכם</span></label>
       <label class="opt"><input type="radio" name="status" value="no"> <span data-i18n="optNo">לא נוכל להגיע</span></label>
     </div>
+
+    <label for="name" data-i18n="labelName">שם האורח</label>
+    <input id="name" name="name" type="text" maxlength="80" autocomplete="name" required>
 
     <div id="countWrap">
       <label for="count" data-i18n="labelCount">מספר משתתפים</label>
@@ -168,7 +168,7 @@
       closing: 'מחכים לראותכם<br>משפחת גולדמן',
       note: 'אנא אשרו השתתפותכם עד ליום 19.01.27',
       formTitle: 'אישור הגעה',
-      labelName: 'שם האורח',
+      labelName: 'שם האורח/ים',
       labelCount: 'מספר משתתפים',
       optYes: 'נשמח להשתתף בשמחתכם',
       optNo: 'לא נוכל להגיע',
