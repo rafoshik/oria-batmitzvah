@@ -36,13 +36,14 @@
   <div class="card back" id="back"></div>
 </div>
 <script>
+  const SHOW_QUOTE = false;   // true = להציג את הפסוק "קומי אורי" בראש ההזמנה
   // כל המיקומים ביחידות של ההזמנה המקורית (908×1280); ההגדלה נקבעת לפי הכרטיס (רגיל או מסך טלפון)
   const T = {
     he: {
       back: {
         quote: ['קומי <tspan font-weight="700">אורי</tspan> כי בא <tspan font-weight="700">אורך</tspan> וכבוד עלייך ה׳ זרח'], source: '(ישעיהו ס׳, א׳)', srcY: 190,
         items: [
-          { cy: 326, size: 37, lh: 1.35, html: 'בשבח והודיה להשם יתברך<br>אנו שמחים ונרגשים להזמינכם לשמחת<br>בת המצווה של בתנו היקרה', cls: '', w: 600 },
+          { cy: SHOW_QUOTE ? 326 : 290, size: 37, lh: 1.35, html: 'בשבח והודיה להשם יתברך<br>אנו שמחים ונרגשים להזמינכם לשמחת<br>בת המצווה של בתנו היקרה', cls: '', w: 600 },
           { cy: 572, size: 400, html: '12', cls: 'wm', cx: 423 },
           { cy: 573, size: 135, html: 'אוריה', cls: 'sc', cx: 440, rot: -4 },
           { cy: 775, size: 31, html: 'יום ראשון | ל׳ בשבט תשפ״ז | 07.02.27', w: 600 },
@@ -62,7 +63,7 @@
       back: {
         quote: ['Lève-toi, brille, car ta <tspan font-weight="700">lumière</tspan> arrive,', 'et la gloire de D.ieu se lève sur toi'], source: '(Isaïe 60, 1)', srcY: 232,
         items: [
-          { cy: 352, size: 31, lh: 1.4, html: 'Avec louange et reconnaissance envers D.ieu,<br>nous avons la joie et l’émotion de vous inviter<br>à la Bat Mitzvah de notre chère fille', w: 600 },
+          { cy: SHOW_QUOTE ? 352 : 300, size: 31, lh: 1.4, html: 'Avec louange et reconnaissance envers D.ieu,<br>nous avons la joie et l’émotion de vous inviter<br>à la Bat Mitzvah de notre chère fille', w: 600 },
           { cy: 572, size: 400, html: '12', cls: 'wm', cx: 423 },
           { cy: 573, size: 150, html: 'Oria', cls: 'sc', cx: 440, rot: -4 },
           { cy: 775, size: 28, html: 'Dimanche 30 Shevat 5787 | 07.02.27', w: 600 },
@@ -127,7 +128,7 @@
     }
   }
   const cardPhone = isPhone && base !== 'both';   // phone-both משתמש בכרטיסים רגילים בקנה מידה קטן
-  build(back, T[lang].back.items, cardPhone, true, T[lang].back);
+  build(back, T[lang].back.items, cardPhone, SHOW_QUOTE, T[lang].back);
   build(front, T[lang].front, cardPhone, false, null);
 
   const [W, H] = isPhone ? [1080, 2340] : (base === 'both' ? [1300, 1100] : [1131, 1600]);
