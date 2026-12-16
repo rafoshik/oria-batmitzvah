@@ -72,6 +72,7 @@
     padding: 22px; text-align: start; box-shadow: 0 8px 24px rgba(160, 90, 154, .12);
   }
   form h2 { margin: 0 0 4px; text-align: center; font-size: 1.5rem; color: var(--mauve); }
+  [hidden] { display: none !important; }
   label { display: block; font-weight: 600; margin: 6px 0 14px; }
   input, select {
     width: 100%; font: 400 1rem 'Assistant', sans-serif; padding: 12px 14px; color: #5a3156;
@@ -226,7 +227,8 @@
   const btn = document.getElementById('submit');
 
   const countWrap = document.getElementById('countWrap');
-  form.addEventListener('change', () => { countWrap.hidden = form.status.value === 'no'; });
+  const syncCount = () => { countWrap.hidden = form.status.value === 'no'; };
+  form.addEventListener('change', syncCount); form.addEventListener('input', syncCount); syncCount();
 
   function show(text, cls) { msg.textContent = text; msg.className = 'msg ' + (cls || ''); }
 
